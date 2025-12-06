@@ -1,19 +1,21 @@
-## Hi there, I'm Jonas Silva 👋
+## Hi there, I'm Jonas Silva </ > 👋
 
-🎥 **YouTube**: [Meu Canal](http://www.youtube.com/@Jonas_silva2005)
-**Linkedin**: [Meu Linkedin](https://www.linkedin.com/in/jonas-silva-de-lara-08246b27b/)
+[**Youtube**](http://www.youtube.com/@Jonas_silva2005)
+
+[**Linkedin**](https://www.linkedin.com/in/jonas-silva-de-lara-08246b27b/)
 
 ---
 
-## 🚀 My Stack
+## Import My_Stack:
 <p align="left">
 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" width="64" height="64"/>
 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original-wordmark.svg" width="64" height="64"/>
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/angular/angular-original.svg" width="64" height="64" />
 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" width="64" height="64"/>
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original-wordmark.svg" width="64" height="64"/>
 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original-wordmark.svg" width="64" height="64"/>
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" width="64" height="64"/>
 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" width="64" height="64"/>
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original-wordmark.svg" width="64" height="64"/>
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" width="64" height="64"/>
 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original-wordmark.svg" width="64" height="64"/>
 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" width="64" height="64"/>
 </p>
@@ -23,7 +25,7 @@
 ## 👨‍💻 A little about me
 
 🔭 **2023** — I'm currently studying *Internet Systems* at the **Federal University of Santa Maria (UFSM)**.  
-🔭 **2025** — I'm working on an **educational game** and an **inventory management system**.  
+🔭 **2025** — I'm working on an **educational game**, **inventory management system** and "**system of notices**".  
 🔭 I'm also part of **CompAct Jr**, a junior enterprise at UFSM.
 
 I love learning new things, especially when it comes to technology.  
@@ -33,15 +35,16 @@ This repository is where I document my progress and the projects I'm working on.
 
 ---
 
-## 🇧🇷 Um pouco sobre mim
 
-🔭 **2023** — Atualmente estudo *Sistemas para Internet* na **UFSM**.  
-🔭 **2025** — Estou trabalhando em um **jogo educacional** e em um **sistema de inventário**.  
-🔭 Também faço parte da **CompAct Jr**, empresa júnior da UFSM.
+## My Repositories
+- [ ] educational Game
+- [ ] inventory management system
+- [ ] system of notices
+- [ ] web scrapping and web crawling learning
 
-Adoro aprender coisas novas, principalmente quando o assunto é tecnologia.  
-Meu objetivo é ajudar a desenvolver **sistemas web** ou **softwares educacionais** que facilitem a vida das pessoas e causem um **impacto positivo**.
+## My tutorials
+- [Como configurar chave ssh no github]()
 
-Criei este repositório para acompanhar meu progresso e guardar os projetos que estou desenvolvendo.
+
 
 ---
