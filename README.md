@@ -1,13 +1,15 @@
 ## Hi there, I'm Jonas Silva </ > 👋
 
-[**Youtube**](http://www.youtube.com/@Jonas_silva2005)
+>[**Youtube**](http://www.youtube.com/@Jonas_silva2005)
 
-[**Linkedin**](https://www.linkedin.com/in/jonas-silva-de-lara-08246b27b/)
+>[**Linkedin**](https://www.linkedin.com/in/jonas-silva-de-lara-08246b27b/)
+
+
 
 ---
 
 ## Import My_Stack:
-<p align="left">
+<p>
 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" width="64" height="64"/>
 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original-wordmark.svg" width="64" height="64"/>
 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/angular/angular-original.svg" width="64" height="64" />
@@ -37,13 +39,14 @@ This repository is where I document my progress and the projects I'm working on.
 
 
 ## My Repositories
-- [ ] educational Game
-- [ ] inventory management system
-- [ ] system of notices
-- [ ] web scrapping and web crawling learning
+- [educational Game](https://github.com/Jonas-SLara/Banco_Imobiliario_web)
+- [system of notices api](https://github.com/Jonas-SLara/trend_focus_api)
+- [system of notices web](https://github.com/Jonas-SLara/trend_focus_front)
+- [web scrapping and web crawling](https://github.com/Jonas-SLara/LibScrap)
+- [inventory management system](https://github.com/Jonas-SLara/Gerenciador_Estoque)
 
 ## My tutorials
-- [Como configurar chave ssh no github]()
+- [Como configurar chave ssh no github](/docs/ssh.md)
 
 
 
