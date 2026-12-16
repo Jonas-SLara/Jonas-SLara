@@ -15,6 +15,8 @@ export async function getDatabase(): Promise<Db> {
   if (!database) {
     client = new MongoClient(uri, {
       maxPoolSize: 10,
+      minPoolSize: 2,
+      serverSelectionTimeoutMS: 10000
     })
     await client.connect()
     database = client.db()
