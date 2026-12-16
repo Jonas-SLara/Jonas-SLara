@@ -1,0 +1,45 @@
+{
+  "_id": { "$oid": "676000000000000000000005" },
+  "codigo": 1001,
+  "cliente_id": { "$oid": "676000000000000000000001" },
+  "status": "EM_ENTREGA",
+  "data_criacao": { "$date": "2026-12-16T00:00:00Z" },
+  "endereco_entrega": {
+    "rua": "Rua das Flores",
+    "numero": 150,
+    "cidade": "Santa Maria",
+    "estado": "RS"
+  },
+  "itens": [
+    {
+      "produto_id": { "$oid": "676000000000000000000002" },
+      "nome": "Teclado mecânico",
+      "valor_unitario": { "$numberDecimal": "250.00" },
+      "quantidade": 2
+    },
+    {
+      "produto_id": { "$oid": "676000000000000000000006" },
+      "nome": "Mouse óptico",
+      "valor_unitario": { "$numberDecimal": "100.00" },
+      "quantidade": 1
+    }
+  ],
+  "promocao": {
+    "promocao_id": { "$oid": "676000000000000000000003" },
+    "codigo": "NATAL10",
+    "percentual_desconto": 10,
+    "valor_desconto": { "$numberDecimal": "60.00" }
+  },
+  "pagamento": {
+    "forma": "PIX",
+    "data_pagamento": { "$date": "2026-12-16T00:00:00Z" },
+    "status": "APROVADO"
+  },
+  "valores": {
+    "subtotal": { "$numberDecimal": "600.00" },
+    "desconto": { "$numberDecimal": "60.00" },
+    "total": { "$numberDecimal": "540.00" }
+  },
+  "cod_nota_fiscal": "NF1001",
+  "entregador_id": { "$oid": "676000000000000000000004" }
+}

@@ -1,0 +1,8 @@
+{
+  "_id": { "$oid": "676000000000000000000003" },
+  "codigo": "NATAL10",
+  "percentual_desconto": 10,
+  "data_criacao": { "$date": "2026-12-01T00:00:00Z" },
+  "data_expiracao": { "$date": "2026-12-25T00:00:00Z" },
+  "ativo": true
+}

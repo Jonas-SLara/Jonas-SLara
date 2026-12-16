@@ -1,0 +1,10 @@
+{
+  "_id": { "$oid": "676000000000000000000004" },
+  "nome": "Carlos",
+  "disponivel": true,
+
+  "localizacao": {
+    "type": "Point",
+    "coordinates": [-53.8069, -29.6842]
+  }
+}

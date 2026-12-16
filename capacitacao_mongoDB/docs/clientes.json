@@ -1,0 +1,32 @@
+{
+  "_id": { "$oid": "676000000000000000000001" },
+  "nome": "Jonas",
+
+  "contatos": [
+    {
+      "tipo": "email",
+      "valor": "jonas@example.com"
+    },
+    {
+      "tipo": "telefone",
+      "valor": "55999999999"
+    }
+  ],
+
+  "enderecos": [
+    {
+      "identificador": "casa",
+      "rua": "Rua das Flores",
+      "numero": 150,
+      "cidade": "Santa Maria",
+      "estado": "RS"
+    },
+    {
+      "identificador": "trabalho",
+      "rua": "Rua Central",
+      "numero": 350,
+      "cidade": "Santa Maria",
+      "estado": "RS"
+    }
+  ]
+}

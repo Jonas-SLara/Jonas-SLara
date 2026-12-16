@@ -1,0 +1,8 @@
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: capacitacao-mongodb
+    ports:
+      - "27017:27017"
+    env_file:
+      - ./.env

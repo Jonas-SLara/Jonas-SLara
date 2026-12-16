@@ -1,0 +1,29 @@
+{
+  "name": "capacitacao-mongodb",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsc",
+    "migration:up": "migrate-mongo up -f migrate-mongo-config.cjs",
+    "migration:down": "migrate-mongo down -f migrate-mongo-config.cjs",
+    "migration:status": "migrate-mongo status -f migrate-mongo-config.cjs",
+    "test:connection": "vitest run tests/connection.test.ts"
+  },
+  "dependencies": {
+    "bson": "^7.3.4",
+    "dotenv": "^16.6.1",
+    "mongodb": "^7.10.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.12",
+    "migrate-mongo": "^14.0.7",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}
