@@ -1,0 +1,49 @@
+{
+  "object": "whatsapp_business_account",
+  "entry": [
+    {
+      "id": "1028866503612157",
+      "changes": [
+        {
+          "value": {
+            "messaging_product": "whatsapp",
+            "metadata": {
+              "display_phone_number": "15556430646",
+              "phone_number_id": "1442993225573015"
+            },
+            "statuses": [
+              {
+                "id": "wamid.HBgMNTU1NTkxOTExNTA3FQIAERgSNDdFRDdBRThEMkMwNDFBQkI1AA==",
+                "status": "failed",
+                "timestamp": "1797993067",
+                "recipient_id": "555591911507",
+                "recipient_logical_id": "157389244366990",
+                "errors": [
+                  {
+                    "code": 130497,
+                    "title": "Business account is restricted from messaging users in this country.",
+                    "message": "Business account is restricted from messaging users in this country.",
+                    "error_data": {
+                      "details": "Business account is restricted from messaging users in this country."
+                    },
+                    "href": "https://developers.facebook.com/docs/whatsapp/cloud-api/support/error-codes/"
+                  }
+                ],
+                "internal_1p_only_data": {
+                  "webhook_extra_data": "FQAWqIOZx+uk3QUWgMPH66O9LTb628Dn9O/TAxgJZ3JhcGhfYXBpTBauiv2poZmQBRb628Dn9O/TAxaog5nH66TdBSUCAAA=",
+                  "account_context": {
+                    "cs_id": "1442993225573015",
+                    "pma_id": "1028866503612157",
+                    "app_id": "1612516957561044",
+                    "account_context_type": "paid_messaging"
+                  }
+                }
+              }
+            ]
+          },
+          "field": "messages"
+        }
+      ]
+    }
+  ]
+}
