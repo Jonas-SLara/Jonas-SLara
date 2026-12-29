@@ -1,0 +1,17 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:${APP_PORT}:${APP_PORT}"
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    external: true
+    name: app-network
