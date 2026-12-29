@@ -12,134 +12,24 @@ tal documentação pode ser encontrada em
 [https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages)
 
 
-# Simplified ER model for the human support platform
+# Modelo ER simplificado da plataforma de atendimento
 
-```mermaid
-erDiagram
+## Responsabilidade das entidades
 
-    ACCOUNT {
-        int id PK
-        varchar account_name
-        varchar company_name
-        varchar cnpj
-        varchar business_portfolio_id UK
-        boolean verified
-        date date_verified
-        varchar email_contact
-        varchar phone_contact
-        varchar site_contact
-        varchar cep
-        timestamp created_at
-        timestamp updated_at
-    }
+- `Account` representa uma conta da plataforma e agrupa usuários, apps Meta e atendimentos.
+- `AppMeta` guarda as credenciais e configurações de um app da Meta. Cada `WhatsAppBusinessAccount` fica vinculada a um app.
+- `WhatsAppBusinessAccount` representa a conta de mensagens da Meta; `WhatsAppPhone` representa cada número comercial cadastrado nela.
+- `User` é a identidade de login e autorização. Guarda nome, e-mail, hash da senha, papel (`ADMIN` ou `ATTENDANT`) e conta proprietária.
+- `Attendant` é o perfil operacional de um usuário que pode assumir atendimentos humanos. Ele permite atribuir `SupportSession` e identificar o atendente que enviou uma `Message`; nem todo usuário precisa ter esse perfil.
+- `Contact` guarda a identidade do cliente no WhatsApp. `Chat` relaciona esse contato a um número comercial e agrupa o histórico de mensagens e atendimentos.
+- `SupportSession` registra uma etapa de atendimento humano para um chat, com atendente opcional enquanto aguarda atribuição, status, observações e horários.
+- `Message` guarda cada mensagem do chat, sua direção, tipo, conteúdo, status, horário, número comercial relacionado e, quando enviada por uma pessoa, o atendente autor.
 
-    APP_META {
-        uuid id PK
-        varchar name
-        varchar meta_app_id UK
-        boolean is_dev
-        boolean is_active
-        varchar app_secret
-        int account_id FK
-        timestamp created_at
-        timestamp updated_at
-    }
+### O que `Chat` representa
 
-    WHATSAPP_BUSINESS_ACCOUNT {
-        int id PK
-        varchar waba_id UK
-        varchar name
-        boolean is_active
-        uuid app_meta_id FK
-        timestamp created_at
-        timestamp updated_at
-    }
+`Chat` representa o histórico persistente entre um contato e um número de WhatsApp da empresa. A restrição única em `(phone, contact)` significa que o modelo mantém um histórico para cada par contato/número, mesmo que esse contato volte a falar depois de vários dias. As mensagens recebidas e enviadas ficam em `Message`, e as etapas de atendimento humano ficam em `SupportSession`.
 
-    WHATSAPP_PHONE {
-        uuid id PK
-        varchar phone_number_id UK
-        varchar display_phone_number
-        varchar verified_name
-        boolean is_active
-        int whatsapp_business_account_id FK
-        timestamp created_at
-        timestamp updated_at
-    }
-
-    USERS {
-        uuid id PK
-        varchar name
-        varchar email UK
-        varchar password_hash
-        varchar role
-        timestamp created_at
-        timestamp updated_at
-    }
-
-    ATTENDANT {
-        uuid id PK
-        uuid user_id FK
-        int account_id FK
-        timestamp created_at
-    }
-
-    CONTACT {
-        uuid id PK
-        varchar whatsapp_contact_id UK
-        varchar name
-        varchar phone
-        timestamp created_at
-        timestamp updated_at
-    }
-
-    CHAT {
-        uuid id PK
-        uuid phone_id FK
-        uuid contact_id FK
-        varchar status
-        timestamp created_at
-        timestamp updated_at
-    }
-
-    SUPPORT_SESSION {
-        uuid id PK
-        uuid chat_id FK
-        int account_id FK
-        uuid attendant_id FK
-        varchar status
-        text notes
-        timestamp created_at
-        timestamp started_at
-        timestamp completed_at
-        timestamp updated_at
-    }
-
-    MESSAGE {
-        uuid id PK
-        uuid chat_id FK
-        uuid sender_attendant_id FK
-        varchar meta_message_id UK
-        varchar direction
-        varchar type
-        text text
-        varchar status
-        timestamp sent
-        timestamp created_at
-    }
-
-    ACCOUNT ||--o{ APP_META : owns
-    APP_META ||--o{ WHATSAPP_BUSINESS_ACCOUNT : integrates
-    WHATSAPP_BUSINESS_ACCOUNT ||--o{ WHATSAPP_PHONE : owns
-    USERS ||--o| ATTENDANT : has_profile
-    ACCOUNT ||--o{ ATTENDANT : assigns
-    CONTACT ||--o{ CHAT : participates
-    WHATSAPP_PHONE ||--o{ CHAT : receives
-    CHAT ||--o{ SUPPORT_SESSION : has
-    ACCOUNT ||--o{ SUPPORT_SESSION : owns
-    ATTENDANT o|--o{ SUPPORT_SESSION : handles
-    CHAT ||--o{ MESSAGE : contains
-    ATTENDANT o|--o{ MESSAGE : sends
-```
+Portanto, `Chat` **não é a janela de atendimento de 24 horas**. Essa janela se inicia ou é renovada quando o cliente envia uma mensagem e é calculada a partir do horário da mensagem recebida mais recente. A regra de envio deve consultar esse horário e aplicar as regras vigentes da plataforma; `created_at` do chat não determina se a janela está aberta. [A documentação da WhatsApp Business Platform descreve a janela de atendimento do cliente](https://www.twilio.com/docs/whatsapp/key-concepts#customer-service-window).
 
 [https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages)
 

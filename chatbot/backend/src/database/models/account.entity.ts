@@ -2,6 +2,9 @@ import { Column, CreateDateColumn, Entity, OneToMany, PrimaryGeneratedColumn, Up
 import { AppMeta } from "./appMeta.entity";
 import { Attendant } from "./attendant.entity";
 import { SupportSession } from "./supportSession.entity";
+import { Contact } from "./contact.entity";
+import { Message } from "./message.entity";
+import { User } from "./user.entity";
 
 /**
  * @author Jonas
@@ -50,11 +53,14 @@ export class Account {
     })
     appMeta!: AppMeta[]
 
-    @OneToMany(() => Attendant, (attendant) => attendant.account)
-    attendants!: Attendant[]
+    @OneToMany(() => User, (user) => user.account, {
+        eager: false
+    })
+    users!: User[]
 
     @OneToMany(() => SupportSession, (session) => session.account)
     supportSessions!: SupportSession[]
+
 
     @CreateDateColumn({ name: "created_at" })
     createdAt!: Date

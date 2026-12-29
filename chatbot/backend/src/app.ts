@@ -1,9 +1,9 @@
 import fastify from "fastify";
 import database from "./plugins/database.js";
 import healthCheckDbRoute from "./healthCheck.js";
-import webhookRoutes from "./modules/webhook/webhook.js";
 import { ZodTypeProvider, serializerCompiler, validatorCompiler } from "fastify-type-provider-zod";
 import messageRoutes from "./modules/chat/messages.routes.js";
+import webhookRoutes from "./modules/interceptor/webhook.js";
 
 const options = {
     logger: true

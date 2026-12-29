@@ -14,8 +14,7 @@ const requireEnv = (name: string)=>{
 
 export const env = {
     app: {
-        port: Number(requireEnv('APP_PORT')),
-        metaToken: requireEnv('META_VERIFY_TOKEN')
+        port: Number(requireEnv('APP_PORT'))
     },
     database: {
         url: requireEnv('DATABASE_URL_APP')

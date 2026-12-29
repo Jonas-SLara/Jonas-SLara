@@ -27,11 +27,17 @@ export class AppMeta{
     @Column("bool", {name: "is_active"})
     isActive!: boolean
 
+    // Segredo usado, entre outras funções, para validar a assinatura.
     @Column("varchar", {name: "app_secret", length: 255})
     appSecret!: string
 
+    // Autoriza as chamadas da API.
     @Column("varchar", {name: "meta_access_token", length: 255})
     metaAccessToken!: string
+
+    //Verifica a configuração inicial do webhook.
+    @Column("varchar", {name: "meta_verify_token", length: 255})
+    metaVerifyToken!: string
 
     @CreateDateColumn({
         name: "created_at",

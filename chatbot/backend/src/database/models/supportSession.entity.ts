@@ -19,13 +19,10 @@ export enum SupportSessionStatus {
 
 /**
  * @author Jonas
- * @description Essa tabela registra cada atendimento humano. Uma conversa pode ter vários atendimentos ao longo do tempo:
- * @apiNote Os campos de horário têm funções diferentes:
-  - solicitado_em: quando foi solicitado atendimento humano.
-  - iniciado_em: quando alguém assumiu.
-  - finalizado_em: quando o atendimento foi encerrado.
-  - atendente_id: pode ficar vazio enquanto a solicitação aguarda alguém.
-  Para transferências entre atendentes, uma alternativa simples é finalizar o atendimento atual e criar outro. colocando a observação
+ * @description Registra um ciclo de atendimento humano associado a um chat e a uma conta. Um chat pode ter vários
+ * ciclos ao longo do tempo; cada ciclo guarda o status, as observações e os horários de abertura, início e conclusão.
+ * @apiNote O atendente fica vazio enquanto o atendimento aguarda atribuição. Para transferir um caso, pode-se concluir
+ * o ciclo atual e criar outro para o próximo atendente, mantendo o histórico da troca.
  */
 @Entity("support_session")
 export class SupportSession {

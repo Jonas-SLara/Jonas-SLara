@@ -11,6 +11,7 @@ import {
 import { WhatsAppBusinessAccount } from "./whatsappBusinessAccount.entity";
 import { Chat } from "./chat.entity";
 
+
 /**
  * @author Jonas
  * O número exibido serve para pessoas reconhecerem o canal. O phone_number_id identifica o recurso usado na AP
@@ -49,4 +50,5 @@ export class WhatsAppPhone {
     eager: false
   })
   chats!: Chat[];
+
 }

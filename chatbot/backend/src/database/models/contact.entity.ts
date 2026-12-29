@@ -1,9 +1,11 @@
-import { Column, CreateDateColumn, Entity, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Account } from "./account.entity";
 import { Chat } from "./chat.entity";
 
 /**
  * @author Jonas
- * Um contato representa o cliente no sistema. A conversa liga esse cliente a um número comercial.
+ * @description Representa o cliente do WhatsApp identificado pelo wa_id informado pela Meta, com nome e telefone
+ * disponíveis para exibição e busca. O contato pode participar de chats associados a números comerciais diferentes.
  */
 @Entity("contact")
 export class Contact {

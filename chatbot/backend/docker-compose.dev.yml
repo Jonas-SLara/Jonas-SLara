@@ -1,4 +1,52 @@
 services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    container_name: postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT}:5432"
+    volumes:
+      - app_postgres_data:/var/lib/postgresql/data
+    networks:
+      - app-network
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    container_name: redis
+    environment:
+      REDIS_DB: ${REDIS_DB}
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+    command:
+      - sh
+      - -c
+      - 'exec redis-server --appendonly yes --requirepass "$$REDIS_PASSWORD"'
+    ports:
+      - "127.0.0.1:${REDIS_PORT}:6379"
+    volumes:
+      - app_redis_data:/data
+    networks:
+      - app-network
+
+  evolution-api:
+    container_name: evolution_api
+    image: evoapicloud/evolution-api:v2.3.0
+    restart: always
+    ports:
+      - "127.0.0.1:${EVOLUTION_PORT}:8080"
+    volumes:
+      - evolution_instances:/evolution/instances
+    networks:
+      - app-network
+    env_file:
+      - .env
+    depends_on:
+      - postgres
+      - redis
   backend:
     build:
       context: .
@@ -11,7 +59,12 @@ services:
     networks:
       - app-network
 
+volumes:
+  evolution_instances:
+  app_redis_data:
+  app_postgres_data:
+
 networks:
   app-network:
-    external: true
-    name: app-network
+    name: dev-network
+    driver: bridge

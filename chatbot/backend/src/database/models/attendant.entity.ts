@@ -4,6 +4,12 @@ import { Message } from "./message.entity";
 import { SupportSession } from "./supportSession.entity";
 import { User } from "./user.entity";
 
+/**
+ * @author Jonas
+ * @description Representa o perfil operacional de uma pessoa que pode assumir atendimentos humanos.
+ * O perfil complementa User: User guarda identidade, credenciais e papel de acesso; Attendant é usado para
+ * atribuir SupportSession e registrar quem enviou uma Message. Nem todo User precisa ser um Attendant.
+ */
 @Entity("attendant")
 export class Attendant {
   @PrimaryGeneratedColumn("uuid")
@@ -12,13 +18,6 @@ export class Attendant {
   @OneToOne(() => User, { nullable: false, onDelete: "CASCADE" })
   @JoinColumn({ name: "user_id" })
   user!: User;
-
-  @ManyToOne(() => Account, (account) => account.attendants, {
-    nullable: false,
-    onDelete: "RESTRICT",
-  })
-  @JoinColumn({ name: "account_id" })
-  account!: Account;
 
   @CreateDateColumn({ name: "created_at", type: "timestamptz" })
   createdAt!: Date;
