@@ -1,5 +1,6 @@
-import {Column,CreateDateColumn,Entity,JoinColumn,ManyToOne,PrimaryGeneratedColumn,UpdateDateColumn,} from "typeorm"
+import {Column,CreateDateColumn,Entity,JoinColumn,ManyToOne,OneToMany,PrimaryGeneratedColumn,UpdateDateColumn,} from "typeorm"
 import { AppMeta } from "./appMeta.entity"
+import { WhatsAppPhone } from "./whatsappPhone.entity"
 
 /**
  * @author Jonas
@@ -27,6 +28,9 @@ export class WhatsAppBusinessAccount {
   })
   @JoinColumn({ name: "app_meta_id" })
   appMeta!: AppMeta
+
+  @OneToMany(() => WhatsAppPhone, (phone) => phone.whatsappBusinessAccount)
+  phones!: WhatsAppPhone[]
 
   @CreateDateColumn({name: "created_at", type: "timestamptz",})
   createdAt!: Date

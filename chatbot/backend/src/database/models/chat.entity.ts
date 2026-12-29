@@ -2,29 +2,31 @@ import {
   Column,
   CreateDateColumn,
   Entity,
+  JoinColumn,
+  ManyToOne,
   OneToMany,
   PrimaryGeneratedColumn,
   Unique,
   UpdateDateColumn,
 } from "typeorm";
 import { Message } from "./message.entity";
+import { Contact } from "./contact.entity";
+import { SupportSession } from "./supportSession.entity";
+import { WhatsAppPhone } from "./whatsappPhone.entity";
 
 @Entity("chat")
-@Unique("uq_conversa_numero_contato", ["phoneNumberId", "contatoId"])
+@Unique("uq_chat_phone_contact", ["phone", "contact"])
 export class Chat {
   @PrimaryGeneratedColumn("uuid")
   id!: string;
 
-  // Identificador do número da empresa na Meta.
-  @Column({ name: "phone_number_id", type: "varchar", length: 100 })
-  phoneNumberId!: string;
+  @ManyToOne(() => WhatsAppPhone, { nullable: false, onDelete: "RESTRICT" })
+  @JoinColumn({ name: "phone_id" })
+  phone!: WhatsAppPhone;
 
-  // Identificador do contato no WhatsApp.
-  @Column({ name: "contato_id", type: "varchar", length: 100 })
-  contatoId!: string;
-
-  @Column({ name: "nome_contato", type: "varchar", length: 255, nullable: true })
-  nomeContato!: string | null;
+  @ManyToOne(() => Contact, (contact) => contact.chats, { nullable: false, onDelete: "RESTRICT" })
+  @JoinColumn({ name: "contact_id" })
+  contact!: Contact;
 
   @Column({ type: "varchar", length: 30, default: "aberta" })
   status!: string;
@@ -37,4 +39,7 @@ export class Chat {
 
   @OneToMany(() => Message, (message) => message.chat)
   messages!: Message[];
+
+  @OneToMany(() => SupportSession, (session) => session.chat)
+  supportSessions!: SupportSession[];
 }

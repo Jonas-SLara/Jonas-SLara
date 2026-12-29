@@ -15,10 +15,7 @@ const requireEnv = (name: string)=>{
 export const env = {
     app: {
         port: Number(requireEnv('APP_PORT')),
-        webhookToken: requireEnv('WEBHOOK_TOKEN'),
-        instanceName: requireEnv('INSTANCE_NAME'),
-        evolutionApiUrl: requireEnv('EVOLUTION_API_URL'),
-        evolutionApiKey: requireEnv('EVOLUTION_API_KEY'),
+        metaToken: requireEnv('META_VERIFY_TOKEN')
     },
     database: {
         url: requireEnv('DATABASE_URL_APP')

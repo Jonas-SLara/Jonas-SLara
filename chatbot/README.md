@@ -12,148 +12,127 @@ tal documentação pode ser encontrada em
 [https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages)
 
 
-# Modelo ER simplificado para atendimento humano para uma plataforma web separada
+# Simplified ER model for the human support platform
 
 ```mermaid
 erDiagram
 
-    APPS_META {
+    ACCOUNT {
+        int id PK
+        varchar account_name
+        varchar company_name
+        varchar cnpj
+        varchar business_portfolio_id UK
+        boolean verified
+        date date_verified
+        varchar email_contact
+        varchar phone_contact
+        varchar site_contact
+        varchar cep
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    APP_META {
         uuid id PK
+        varchar name
         varchar meta_app_id UK
-        varchar nome
-        varchar ambiente
+        boolean is_dev
+        boolean is_active
         varchar app_secret
-        boolean ativo
-        timestamp criado_em
-        timestamp atualizado_em
+        int account_id FK
+        timestamp created_at
+        timestamp updated_at
     }
 
-    CONTAS_WHATSAPP_BUSINESS {
-        uuid id PK
+    WHATSAPP_BUSINESS_ACCOUNT {
+        int id PK
         varchar waba_id UK
-        varchar nome
-        varchar business_portfolio_id
-        varchar status
-        timestamp criada_em
-        timestamp atualizada_em
+        varchar name
+        boolean is_active
+        uuid app_meta_id FK
+        timestamp created_at
+        timestamp updated_at
     }
 
-    APP_WABA {
-        uuid app_meta_id PK, FK
-        uuid conta_whatsapp_id PK, FK
-        varchar status_integracao
-        timestamp criado_em
-    }
-
-    NUMEROS_WHATSAPP {
+    WHATSAPP_PHONE {
         uuid id PK
-        uuid conta_whatsapp_id FK
         varchar phone_number_id UK
-        varchar numero_exibicao
-        varchar nome_verificado
-        varchar status
-        varchar modo_integracao
-        timestamp criado_em
-        timestamp atualizado_em
+        varchar display_phone_number
+        varchar verified_name
+        boolean is_active
+        int whatsapp_business_account_id FK
+        timestamp created_at
+        timestamp updated_at
     }
 
-    ATENDENTES {
+    USERS {
         uuid id PK
-        varchar nome
+        varchar name
         varchar email UK
-        text senha_hash
-        varchar perfil
-        boolean ativo
-        timestamp criado_em
-        timestamp atualizado_em
+        varchar password_hash
+        varchar role
+        timestamp created_at
+        timestamp updated_at
     }
 
-    ATENDENTE_NUMERO {
-        uuid atendente_id PK, FK
-        uuid numero_whatsapp_id PK, FK
-        timestamp criado_em
-    }
-
-    CONTATOS {
+    ATTENDANT {
         uuid id PK
-        varchar nome
-        varchar telefone
-        timestamp criado_em
-        timestamp atualizado_em
+        uuid user_id FK
+        timestamp created_at
     }
 
-    CONVERSAS {
+    CONTACT {
         uuid id PK
-        uuid numero_whatsapp_id FK
-        uuid contato_id FK
-        varchar contato_whatsapp_id
+        varchar whatsapp_contact_id UK
+        varchar name
+        varchar phone
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    CHAT {
+        uuid id PK
+        uuid phone_id FK
+        uuid contact_id FK
         varchar status
-        varchar modo_atendimento
-        timestamp ultima_mensagem_cliente_em
-        timestamp ultima_mensagem_em
-        timestamp criada_em
-        timestamp atualizada_em
+        timestamp created_at
+        timestamp updated_at
     }
 
-    ATENDIMENTOS {
+    SUPPORT_SESSION {
         uuid id PK
-        uuid conversa_id FK
-        uuid atendente_id FK
+        uuid chat_id FK
+        uuid attendant_id FK
         varchar status
-        timestamp solicitado_em
-        timestamp iniciado_em
-        timestamp finalizado_em
-        text observacoes
+        text notes
+        timestamp created_at
+        timestamp started_at
+        timestamp completed_at
+        timestamp updated_at
     }
 
-    MENSAGENS {
+    MESSAGE {
         uuid id PK
-        uuid conversa_id FK
-        uuid atendimento_id FK
-        uuid atendente_id FK
-        varchar whatsapp_message_id
-        varchar direcao
-        varchar origem
-        varchar tipo
-        text conteudo_texto
+        uuid chat_id FK
+        varchar meta_message_id UK
+        varchar direction
+        varchar type
+        text text
         varchar status
-        varchar mensagem_respondida_id_externo
-        timestamp enviada_em
-        timestamp recebida_em
-        text erro_envio
+        timestamp sent
+        timestamp created_at
     }
 
-    ANEXOS {
-        uuid id PK
-        uuid mensagem_id FK
-        varchar meta_media_id
-        varchar tipo
-        varchar mime_type
-        varchar nome_arquivo
-        text caminho_armazenamento
-        bigint tamanho_bytes
-        timestamp criado_em
-    }
-
-    APPS_META ||--o{ APP_WABA : integra
-    CONTAS_WHATSAPP_BUSINESS ||--o{ APP_WABA : permite
-
-    CONTAS_WHATSAPP_BUSINESS ||--o{ NUMEROS_WHATSAPP : possui
-
-    ATENDENTES ||--o{ ATENDENTE_NUMERO : acessa
-    NUMEROS_WHATSAPP ||--o{ ATENDENTE_NUMERO : autoriza
-
-    NUMEROS_WHATSAPP ||--o{ CONVERSAS : recebe
-    CONTATOS ||--o{ CONVERSAS : participa
-
-    CONVERSAS ||--o{ ATENDIMENTOS : possui
-    ATENDENTES o|--o{ ATENDIMENTOS : realiza
-
-    CONVERSAS ||--o{ MENSAGENS : contem
-    ATENDIMENTOS o|--o{ MENSAGENS : agrupa
-    ATENDENTES o|--o{ MENSAGENS : envia
-
-    MENSAGENS ||--o{ ANEXOS : possui
+    ACCOUNT ||--o{ APP_META : owns
+    APP_META ||--o{ WHATSAPP_BUSINESS_ACCOUNT : integrates
+    WHATSAPP_BUSINESS_ACCOUNT ||--o{ WHATSAPP_PHONE : owns
+    USERS ||--o| ATTENDANT : has_profile
+    CONTACT ||--o{ CHAT : participates
+    WHATSAPP_PHONE ||--o{ CHAT : receives
+    CHAT ||--o{ SUPPORT_SESSION : has
+    ATTENDANT o|--o{ SUPPORT_SESSION : handles
+    CHAT ||--o{ MESSAGE : contains
 ```
 
 [https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages)

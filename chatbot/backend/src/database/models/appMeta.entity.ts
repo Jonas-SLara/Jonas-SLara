@@ -30,6 +30,9 @@ export class AppMeta{
     @Column("varchar", {name: "app_secret", length: 255})
     appSecret!: string
 
+    @Column("varchar", {name: "meta_access_token", length: 255})
+    metaAccessToken!: string
+
     @CreateDateColumn({
         name: "created_at",
         type: "timestamptz",
