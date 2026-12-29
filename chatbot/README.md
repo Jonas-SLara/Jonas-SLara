@@ -79,6 +79,7 @@ erDiagram
     ATTENDANT {
         uuid id PK
         uuid user_id FK
+        int account_id FK
         timestamp created_at
     }
 
@@ -103,6 +104,7 @@ erDiagram
     SUPPORT_SESSION {
         uuid id PK
         uuid chat_id FK
+        int account_id FK
         uuid attendant_id FK
         varchar status
         text notes
@@ -115,6 +117,7 @@ erDiagram
     MESSAGE {
         uuid id PK
         uuid chat_id FK
+        uuid sender_attendant_id FK
         varchar meta_message_id UK
         varchar direction
         varchar type
@@ -128,11 +131,14 @@ erDiagram
     APP_META ||--o{ WHATSAPP_BUSINESS_ACCOUNT : integrates
     WHATSAPP_BUSINESS_ACCOUNT ||--o{ WHATSAPP_PHONE : owns
     USERS ||--o| ATTENDANT : has_profile
+    ACCOUNT ||--o{ ATTENDANT : assigns
     CONTACT ||--o{ CHAT : participates
     WHATSAPP_PHONE ||--o{ CHAT : receives
     CHAT ||--o{ SUPPORT_SESSION : has
+    ACCOUNT ||--o{ SUPPORT_SESSION : owns
     ATTENDANT o|--o{ SUPPORT_SESSION : handles
     CHAT ||--o{ MESSAGE : contains
+    ATTENDANT o|--o{ MESSAGE : sends
 ```
 
 [https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages)

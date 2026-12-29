@@ -8,6 +8,7 @@ import {
   PrimaryGeneratedColumn,
 } from "typeorm";
 import { Chat } from "./chat.entity";
+import { Attendant } from "./attendant.entity";
 
 export enum StatusMessage {
   SENT = 'sent',
@@ -50,6 +51,14 @@ export class Message {
   })
   @JoinColumn({ name: "chat_id" })
   chat!: Chat;
+
+  // Null for messages sent by the customer or by the automatic assistant.
+  @ManyToOne(() => Attendant, (attendant) => attendant.sentMessages, {
+    nullable: true,
+    onDelete: "SET NULL",
+  })
+  @JoinColumn({ name: "sender_attendant_id" })
+  senderAttendant!: Attendant | null;
 
   @Column({ 
     type: "enum", 

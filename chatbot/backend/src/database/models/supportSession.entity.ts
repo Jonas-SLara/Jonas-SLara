@@ -8,6 +8,7 @@ import {
   UpdateDateColumn,
 } from "typeorm";
 import { Attendant } from "./attendant.entity";
+import { Account } from "./account.entity";
 import { Chat } from "./chat.entity";
 
 export enum SupportSessionStatus {
@@ -34,6 +35,13 @@ export class SupportSession {
   @ManyToOne(() => Chat, { nullable: false, onDelete: "CASCADE" })
   @JoinColumn({ name: "chat_id" })
   chat!: Chat;
+
+  @ManyToOne(() => Account, (account) => account.supportSessions, {
+    nullable: false,
+    onDelete: "RESTRICT",
+  })
+  @JoinColumn({ name: "account_id" })
+  account!: Account;
 
   @ManyToOne(() => Attendant, (attendant) => attendant.supportSessions, {
     nullable: true,

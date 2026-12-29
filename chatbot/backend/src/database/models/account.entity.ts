@@ -1,5 +1,7 @@
 import { Column, CreateDateColumn, Entity, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 import { AppMeta } from "./appMeta.entity";
+import { Attendant } from "./attendant.entity";
+import { SupportSession } from "./supportSession.entity";
 
 /**
  * @author Jonas
@@ -47,6 +49,12 @@ export class Account {
         eager: false
     })
     appMeta!: AppMeta[]
+
+    @OneToMany(() => Attendant, (attendant) => attendant.account)
+    attendants!: Attendant[]
+
+    @OneToMany(() => SupportSession, (session) => session.account)
+    supportSessions!: SupportSession[]
 
     @CreateDateColumn({ name: "created_at" })
     createdAt!: Date
