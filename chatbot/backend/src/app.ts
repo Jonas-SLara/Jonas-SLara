@@ -3,7 +3,8 @@ import database from "./plugins/database.js";
 import healthCheckDbRoute from "./healthCheck.js";
 import { ZodTypeProvider, serializerCompiler, validatorCompiler } from "fastify-type-provider-zod";
 import messageRoutes from "./modules/chat/messages.routes.js";
-import webhookRoutes from "./modules/interceptor/webhook.js";
+import webhookGetRoutes from "./modules/interceptor/webhookGET.js";
+import webhookPostRoutes from "./modules/interceptor/webhookPOST.js";
 
 const options = {
     logger: true
@@ -30,7 +31,11 @@ export async function buildApp() {
         prefix: '/api'
     })
 
-    await app.register(webhookRoutes, {
+    await app.register(webhookGetRoutes, {
+        prefix: "/api",
+    })
+
+    await app.register(webhookPostRoutes, {
         prefix: "/api",
     })
 

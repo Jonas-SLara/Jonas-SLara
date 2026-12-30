@@ -1,36 +1,28 @@
-import { Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
-import { Account } from "./account.entity";
+import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 import { Chat } from "./chat.entity";
 
 /**
  * @author Jonas
- * @description Representa o cliente do WhatsApp identificado pelo wa_id informado pela Meta, com nome e telefone
- * disponíveis para exibição e busca. O contato pode participar de chats associados a números comerciais diferentes.
+ * @description Contato criado por um atendente para ser buscavel e filtrar as os chats
  */
+
 @Entity("contact")
-export class Contact {
-  @PrimaryGeneratedColumn("uuid")
-  id!: string;
+export class Contact{
+    @PrimaryGeneratedColumn()
+    id!: number;
 
-  //identificador do contato informado pela Meta, como o wa_id quando presente
-  @Column({ name: "whatsapp_contact_id", type: "varchar", length: 100, unique: true })
-  whatsappContactId!: string;
+    @Column({ type: "varchar", length: 255, name: "client_name", nullable: true })
+    clientName!: string | null;
+      
+    @Column({ type: "varchar", length: 18, name: "client_phone" })
+    clientPhone!: string;
 
-  @Column({ type: "varchar", length: 255, nullable: true })
-  name!: string | null;
+    @Column({ type: "varchar", length: 30, name: "client_email" })
+    clientEmail!: string;
 
-  @Column({ type: "varchar", length: 30 })
-  phone!: string;
+    @Column({ type: "varchar", length: 11, name: "client_cpf" })
+    clientCPF!: string;
 
-  @CreateDateColumn({ name: "created_at", type: "timestamptz" })
-  createdAt!: Date;
-
-  @UpdateDateColumn({ name: "updated_at", type: "timestamptz" })
-  updatedAt!: Date;
-
-  @OneToMany(() => Chat, (chat) => chat.contact, {
-    eager: false
-  })
-  chats!: Chat[];
-
+    @OneToMany(()=>Chat, (chat) => chat.contact, {eager: false})
+    chats!: Chat[]
 }

@@ -1,9 +1,6 @@
 import { Column, CreateDateColumn, Entity, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 import { AppMeta } from "./appMeta.entity";
-import { Attendant } from "./attendant.entity";
 import { SupportSession } from "./supportSession.entity";
-import { Contact } from "./contact.entity";
-import { Message } from "./message.entity";
 import { User } from "./user.entity";
 
 /**

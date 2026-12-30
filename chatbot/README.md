@@ -84,13 +84,56 @@ Uma possível regra para o serviço de conversas é responder automaticamente à
 
 ## Quais rotas a Meta precisa?
 
-| Método | Quando é usado | O que seu backend faz |
+| Método | Quando é usado | O que seu backend deve fazer |
 |---|---|---|
-| `GET` | Durante a configuração ou alteração do webhook. | Compara o Verify Token e retorna o `hub.challenge`. |
-| `POST` | Quando a Meta envia eventos. | Valida a assinatura, identifica os dados e processa ou armazena o evento. |
+| `GET` | Quando a Meta verifica a URL do webhook. | Conferir um token e devolver o `challenge`. |
+| `POST` | Quando ocorre um evento inscrito. | Validar a assinatura, receber o evento e responder à Meta. |
 
-no geral sempre configure 
-```bash
-fastify.get("/webhooks/meta/:appKey", ...)
-fastify.post("/webhooks/meta/:appKey", ...)
+O HTTPS utiliza TLS para proteger os dados em trânsito.
+Quando a Meta se conecta ao  domínio, o servidor apresenta um certificado digital. Esse certificado permite que a Meta confira se está falando com o servidor associado ao domínio e estabeleça uma comunicação criptografada.
+A Meta exige um certificado válido e informa que certificados autossinados não são aceitos. 
+Um certificado válido pode ser configurado, por exemplo, no Nginx com Let's Encrypt.
+
+considere usar secrets se houver um unico app cadastrado
+
+```mermaid
+sequenceDiagram
+    participant Meta
+    participant Route as Webhook Route
+    participant App as AppMeta Service
+    participant Secrets as Secrets Service
+
+    Meta->>Route: GET com appUUID e verify_token
+    Route->>App: buscarPorUuid(appUUID)
+    App-->>Route: App cadastrado
+    Route->>Secrets: buscarVerifyToken(app)
+    Secrets-->>Route: Token esperado
+    Route->>Route: Comparar modo e token
+    Route-->>Meta: 200 + hub.challenge
 ```
+
+## Como funciona a verificação do webhook da meta [2026]
+
+A Meta envia algo semelhante a: GET /webhook?hub.mode=subscribe&hub.verify_token=meu_token&hub.challenge=123456789
+Os valores são enviados como query parameters, ou seja, parâmetros que vêm depois do ? na URL.
+
+| Parâmetro | Quem define? | Função |
+|---|---|---|
+| `hub.mode` | Meta | Indica o tipo da solicitação; normalmente `subscribe`. |
+| `hub.verify_token` | Você | Permite comparar com o token configurado no seu backend. |
+| `hub.challenge` | Meta | Valor que seu servidor deve devolver. |
+
+
+1. suponhamos que voce criou o verify_token no painel da meta
+2. criou o app na base de dados ou em um secret no .env
+3. o backend deve ser capaz de processar a requisição e verificar se o token recebido no parametro é o mesmo que esta configurado na aplicação, seja por meio do armazenamento em um banco de dados ou de um secret
+4. se for igual responde 
+
+```bash
+HTTP/1.1 200 OK
+Content-Type: text/plain
+
+123456789
+```
+
+5.O corpo precisa conter o valor recebido em hub.challenge, não um objeto JSON com uma mensagem de sucesso. Esse é o comportamento exigido na documentação.
